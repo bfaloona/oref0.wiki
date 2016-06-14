@@ -1,4 +1,4 @@
-# OpenAPS project log
+# OpenAPS project
 June 14, 2016 - Implement a closed loop artificial pancreas system for evaluation by a family member.
 
 ## Overview
@@ -18,17 +18,3 @@ June 14, 2016 - Implement a closed loop artificial pancreas system for evaluatio
 * MoPi power board (planned)
 * 4000mAh 2.1A Power bank
 * Mobile Internet device (planned)
-
-## Project Log
-
-### June 14
-* Received pump and carelink
-* Created project log (this page)
-
-### June 13 and before
-Implemented:
-* NightScout on Heroku
-* IfThisThenThat SMS messages
-* Uptimerobot nightscout ping
-* Project goals doc and planning site
-
