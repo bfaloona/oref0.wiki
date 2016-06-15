@@ -1,5 +1,24 @@
 ## OpenAPS Project Log
 
+### June 15
+* System date was incorrect
+```
+pi@openaps-lp:~/openaps-lp-01 $ sudo apt-get install ntpdate
+... reboot ...
+pi@openaps-lp:~/openaps-lp-01 $ sudo apt-get remove ntpdate
+pi@openaps-lp:~/openaps-lp-01 $ sudo apt-get autoremove
+pi@openaps-lp:~/openaps-lp-01 $ sudo dpkg-reconfigure ntp
+update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults
+... reboot ...
+pi@openaps-lp:~ $ date
+Wed 15 Jun 12:26:53 PDT 2016
+```
+
+* add report
+```
+pi@openaps-lp:~/openaps-lp-01 $ openaps report add last_four_pump_hours.json JSON paradigm iter_pump_hours 4
+added paradigm://JSON/iter_pump_hours/last_four_pump_hours.json
+```
 ### June 14
 
 #### To Do
