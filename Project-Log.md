@@ -1,6 +1,13 @@
 ## OpenAPS Project Log
 
 ### June 15
+* Need to document system so other family members can operate it.
+
+* Discuss with LP: Open Loop Testing Phase: Tips & Lessons Learned
+https://github.com/openaps/docs/blob/master/docs/docs/walkthrough/phase-3/Open%20Loop%20Testing%20Phase:%20Tips%20&%20Lessons%20Learned
+
+
+
 * System date was incorrect
 ```
 pi@openaps-lp:~/openaps-lp-01 $ sudo apt-get install ntpdate
