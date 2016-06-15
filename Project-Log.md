@@ -2,6 +2,7 @@
 
 ### June 14
 #### configured and installed watchdog
+```
 pi@openaps-lp:~ $ sudo modprobe bcm2708_wdog
 pi@openaps-lp:~ $ sudo bash -c 'echo "bcm2708_wdog" >> /etc/modules'
 pi@openaps-lp:~ $ cat /etc/modules
@@ -37,6 +38,7 @@ Processing triggers for systemd (215-17+deb8u3) ...
 pi@openaps-lp:~ $ sudo update-rc.d watchdog defaults
 pi@openaps-lp:~ $ sudo nano /etc/watchdog.conf
 pi@openaps-lp:~ $ sudo service watchdog start
+```
 
 * updated RPi password for user pi
 * RPi device hostname: openaps-lp
