@@ -1,6 +1,158 @@
 ## OpenAPS Project Log
 
 ### June 14
+
+#### initialize openaps
+```
+pi@openaps-lp:~$ openaps init openaps-lp-01
+Initialized empty Git repository in /home/pi/openaps-lp-01/.git/
+[master (root-commit) a1de3ec] initializing openaps 0.1.5
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 openaps.ini
+
+pi@openaps-lp:~$ openaps --help
+usage: openaps [-h] [-c C C] [-C CONFIG] [--version] [command] ...
+
+  openaps - openaps: a toolkit for DIY artificial pancreas system
+
+positional arguments:
+  command
+  args
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -c C C
+  -C CONFIG, --config CONFIG
+  --version             show program's version number and exit
+
+  Utilities for developing an artificial pancreas system.
+  openaps helps you manage and structure reports for various devices.
+
+       .-. .,-.  .-. .--. .-.  .,-. .--.
+      (   )|   )(.-' |  |(   ) |   )`--.
+       `-' |`-'  `--''  `-`-'`-|`-' `--'
+           |                   |        
+           '                   '        
+Common workflows:
+
+Getting started:
+
+openaps init <name>    - create a new instance of openaps
+openaps init myopenaps - this creates an instance of openaps in a new
+                         directory, called myopenaps
+
+cd myopenaps - change directory to root of new repo
+
+A valid instance of openaps is a git repo with a file called
+openaps.ini present.
+
+openaps will track configuration and some status information inside of
+openaps.ini.  If you already have a git repo which you would like to
+become a valid openaps environent, in the root of your repo, run:
+
+    touch openaps.ini
+    git add openaps.ini
+    git commit -avm 'init openaps'
+
+Now, wth a valid openaps environment, you can register devices for
+use.  A device is implemented by a vendor.  openaps [will] provide a
+modular, language and process independent environment for creating
+vendors and devices, but for now the only two are dexcom and
+medtronic.
+
+To register devices for use, see:
+  openaps device -h
+  openaps device add <name> <vendor> [opts...]
+  eg:
+  # register a medtronic device named pump
+  openaps device add pump medtronic 665455
+  # register a dexcom device named cgm
+  openaps device add cgm dexcom
+
+Now that devices are known, and we have a variety of commands
+available.  We can explore how to produce reports by using devices
+with the openaps use command:
+
+    openaps use <device-name> <use-name> [opts]
+
+openaps use commands can only be used after devices have been added to
+the openaps.ini config using openaps device add.
+Eg:
+    openaps use pump -h        - show available commands for the
+                                 device known as "pump"
+    openaps use pump iter_pump - get last 100 pump history records
+                                 from the device called pump
+    openaps use cgm -h         - show available commands for the
+                                 device known as "cgm"
+    openaps use cgm glucose
+
+After experimenting with openaps use commands, users can save reports
+using the openaps report commands.
+openaps report commands map openaps use commands to filenames:
+
+    openaps report add <report-name> <report-formatter> <device> <use> [opts]
+
+    # add a report, saved in a file called pump-history.json, which is
+    # JSON format, from device pump using use iter_pump.
+    openaps report add pump-history.json JSON pump iter_pump
+
+    # add a report, saved in a file called glucose.json, which is
+    # JSON format, from device cgm using use glucose.
+    openaps report add glucose.json JSON cgm glucose
+
+    # invoke the report to create glucose.json
+    openaps report invoke glucose.json
+
+    # invoke the report to create pump-history.json
+    openaps report invoke pump-history.json
+
+  All commands support tab completion, and -h help options to help
+  explore the live help system.
+```
+
+#### added nightscout env
+ENABLE ++ openaps pump
+DEVICESTATUS_ADVANCED
+PUMP_FIELDS
+NIGHTSCOUT_HOST=https://nightscout-lp.herokuapp.com; export NIGHTSCOUT_HOST
+API_SECRET=<...>; export API_SECRET
+
+#### openaps !!!
+```
+curl -s https://raw.githubusercontent.com/openaps/docs/master/scripts/quick-packages.sh | bash -
+...
+openaps installed
+openaps 0.1.5
+```
+
+#### bluetooth low energy
+Connection attempted with nexus 5. No device looked Pi-like.
+```
+pi@openaps-lp:~ $ sudo bluetoothctl
+[bluetooth]# power on
+No default controller available
+[bluetooth]# discoverable on
+No default controller available
+[bluetooth]# agent on
+Agent registered
+[bluetooth]# default-agent
+Default agent request successful
+[bluetooth]# 
+[bluetooth]# exit
+Agent unregistered
+```
+
+#### update raspbian
+```
+sudo apt-get update && sudo apt-get -y upgrade
+...
+E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
+```
+second attempt did not return any errors.
+```
+sudo apt-get update && sudo apt-get -y upgrade
+```
+
 #### configured and installed watchdog
 ```
 pi@openaps-lp:~ $ sudo modprobe bcm2708_wdog
