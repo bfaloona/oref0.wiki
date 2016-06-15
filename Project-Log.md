@@ -2,6 +2,19 @@
 
 ### June 14
 
+#### To Do
+* The reports required to generate upload-status.json should look familiar.
+* [script](https://github.com/openaps/oref0/commit/d9951683cef1fd6aefc38d2c76ce9e5a177b9aa2) to setup infrastructure for upload to nightscout 
+
+#### create nightscout device
+```
+pi@openaps-lp:~/openaps-lp-01 $ openaps device add ns-status process --require "clock iob suggested enacted battery reservoir status" ns-status
+added process://ns-status/ns-status/
+
+pi@openaps-lp:~/openaps-lp-01 $ openaps report add monitor/upload-status.json JSON ns-status shell monitor/clock-zoned.json monitor/iob.json enact/suggested.json enact/enacted.json monitor/battery.json monitor/reservoir.json monitor/status.json
+added ns-status://JSON/shell/monitor/upload-status.json
+```
+
 #### initialize openaps
 ```
 pi@openaps-lp:~$ openaps init openaps-lp-01
