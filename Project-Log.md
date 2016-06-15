@@ -125,23 +125,6 @@ openaps installed
 openaps 0.1.5
 ```
 
-#### bluetooth low energy
-Connection attempted with nexus 5. No device looked Pi-like.
-```
-pi@openaps-lp:~ $ sudo bluetoothctl
-[bluetooth]# power on
-No default controller available
-[bluetooth]# discoverable on
-No default controller available
-[bluetooth]# agent on
-Agent registered
-[bluetooth]# default-agent
-Default agent request successful
-[bluetooth]# 
-[bluetooth]# exit
-Agent unregistered
-```
-
 #### update raspbian
 ```
 sudo apt-get update && sudo apt-get -y upgrade
@@ -192,9 +175,29 @@ pi@openaps-lp:~ $ sudo nano /etc/watchdog.conf
 pi@openaps-lp:~ $ sudo service watchdog start
 ```
 
+#### device configuration
 * updated RPi password for user pi
 * RPi device hostname: openaps-lp
 * Raspbian Jessie 8.0
+* `ssh pi@openaps-lp.local`
+* wifi ssids configured: home, coworking, & nexus 5
+* bluetooth low energy. Connection attempted with nexus 5. Need to test again.
+```
+pi@openaps-lp:~ $ sudo bluetoothctl
+[bluetooth]# power on
+No default controller available
+[bluetooth]# discoverable on
+No default controller available
+[bluetooth]# agent on
+Agent registered
+[bluetooth]# default-agent
+Default agent request successful
+[bluetooth]# 
+[bluetooth]# exit
+Agent unregistered
+```
+
+
 * Need to pull data from nightscout
 https://github.com/openaps/docs/blob/master/docs/docs/walkthrough/phase-2/using-openaps-tools.md#pulling-blood-glucose-levels-from-nightscout
 
