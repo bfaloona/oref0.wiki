@@ -6,7 +6,21 @@
 * The reports required to generate upload-status.json should look familiar.
 * [script](https://github.com/openaps/oref0/commit/d9951683cef1fd6aefc38d2c76ce9e5a177b9aa2) to setup infrastructure for upload to nightscout 
 
-#### create nightscout device
+#### add pump device and pull model number, battery info
+```
+openaps device add paradigm medtronic 123456
+
+pi@openaps-lp:~/openaps-lp-01 $ openaps use paradigm model
+"523"
+
+pi@openaps-lp:~/openaps-lp-01 $ openaps use paradigm read_battery_status
+{
+  "status": "normal", 
+  "voltage": 1.42
+}
+```
+
+#### add nightscout device
 ```
 pi@openaps-lp:~/openaps-lp-01 $ openaps device add ns-status process --require "clock iob suggested enacted battery reservoir status" ns-status
 added process://ns-status/ns-status/
