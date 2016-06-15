@@ -6,7 +6,7 @@
 * The reports required to generate upload-status.json should look familiar.
 * [script](https://github.com/openaps/oref0/commit/d9951683cef1fd6aefc38d2c76ce9e5a177b9aa2) to setup infrastructure for upload to nightscout 
 
-#### add pump device and pull model number, battery info
+#### add pump device and pull model number, battery info, etc
 ```
 openaps device add paradigm medtronic 123456
 
@@ -18,6 +18,9 @@ pi@openaps-lp:~/openaps-lp-01 $ openaps use paradigm read_battery_status
   "status": "normal", 
   "voltage": 1.42
 }
+
+pi@openaps-lp:~/openaps-lp-01 $ openaps use paradigm scan
+"/dev/serial/by-id/usb-0a21_8001-if00-port0"
 ```
 
 #### add nightscout device
