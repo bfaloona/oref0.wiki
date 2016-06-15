@@ -1,6 +1,43 @@
 ## OpenAPS Project Log
 
 ### June 15
+
+* CareLink info
+```
+pi@openaps-lp:~/openaps-lp-01 $ mm-stick udev-info
+P: /devices/platform/soc/3f980000.usb/usb1/1-1/1-1.2/1-1.2:1.0/ttyUSB0/tty/ttyUSB0
+N: ttyUSB0
+S: serial/by-id/usb-0a21_8001-if00-port0
+S: serial/by-path/platform-3f980000.usb-usb-0:1.2:1.0-port0
+S: ttyUSB.Carelink0
+E: DEVLINKS=/dev/serial/by-id/usb-0a21_8001-if00-port0 /dev/serial/by-path/platform-3f980000.usb-usb-0:1.2:1.0-port0 /dev/ttyUSB.Carelink0
+E: DEVNAME=/dev/ttyUSB0
+E: DEVPATH=/devices/platform/soc/3f980000.usb/usb1/1-1/1-1.2/1-1.2:1.0/ttyUSB0/tty/ttyUSB0
+E: ID_BUS=usb
+E: ID_MM_DEVICE_IGNORE=1
+E: ID_MODEL=8001
+E: ID_MODEL_ENC=8001
+E: ID_MODEL_FROM_DATABASE=MMT-7305WW [Medtronic Minimed CareLink]
+E: ID_MODEL_ID=8001
+E: ID_MTP_DEVICE_IGNORE=1
+E: ID_PATH=platform-3f980000.usb-usb-0:1.2:1.0
+E: ID_PATH_TAG=platform-3f980000_usb-usb-0_1_2_1_0
+E: ID_REVISION=0110
+E: ID_SERIAL=0a21_8001
+E: ID_TYPE=generic
+E: ID_USB_DRIVER=usbserial_generic
+E: ID_USB_INTERFACES=:ffffff:
+E: ID_USB_INTERFACE_NUM=00
+E: ID_VENDOR=0a21
+E: ID_VENDOR_ENC=0a21
+E: ID_VENDOR_FROM_DATABASE=Medtronic Physio Control Corp.
+E: ID_VENDOR_ID=0a21
+E: MAJOR=188
+E: MINOR=0
+E: SUBSYSTEM=tty
+E: TAGS=:systemd:
+E: USEC_INITIALIZED=25783
+```
 * Need to document system so other family members can operate it.
 
 * Discuss with LP: Open Loop Testing Phase: Tips & Lessons Learned
