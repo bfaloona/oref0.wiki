@@ -2,6 +2,38 @@
 
 ### June 15
 
+* Paradigm pump info
+```
+pi@openaps-lp:~/openaps-lp-01 $ openaps use paradigm settings
+{
+  "low_reservoir_warn_point": 30, 
+  "keypad_lock_status": 0, 
+  "maxBasal": 1.5, 
+  "temp_basal": {
+    "percent": 100, 
+    "type": "Percent"
+  }, 
+  "low_reservoir_warn_type": 0, 
+  "insulinConcentration": 50, 
+  "audio_bolus_enable": true, 
+  "variable_bolus_enable": true, 
+  "alarm": {
+    "volume": -1, 
+    "mode": 1
+  }, 
+  "rf_enable": false, 
+  "auto_off_duration_hrs": 24, 
+  "block_enable": false, 
+  "timeformat": 60, 
+  "insulin_action_curve": 4, 
+  "audio_bolus_size": 0.1, 
+  "selected_pattern": 0, 
+  "patterns_enabled": false, 
+  "maxBolus": 8.0, 
+  "paradigm_enabled": 1
+}
+```
+
 * CareLink info
 ```
 pi@openaps-lp:~/openaps-lp-01 $ mm-stick udev-info
